@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pedro Joel Díaz López — Full Stack Software Engineer especializado en .NET 8, APIs RESTful, React y PostgreSQL. Disponible para colaborar." />
+  <meta name="author" content="Pedro Joel Díaz López" />
+  <meta property="og:title" content="Pedro Joel Díaz López — Full Stack Engineer" />
+  <meta property="og:description" content="Arquitectura backend robusta, APIs RESTful de alto rendimiento y soluciones web escalables." />
+  <meta name="theme-color" content="#0b0d11" />
+  <title>Pedro Joel Díaz López — Full Stack Engineer</title>
+
+  <!-- Favicon inline -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23161922'/><text y='22' x='16' text-anchor='middle' fill='%23f3f4f6' font-family='monospace' font-weight='700' font-size='16'>PJ</text></svg>" />
+
+  <!-- Inter from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base:    '#0b0d11',
+            surface: '#161922',
+            'surface-2': '#1c2032',
+            line:    '#1e2231',
+            border:  '#262936',
+            'border-hover': '#363c52',
+            primary: '#f3f4f6',
+            muted:   '#9ca3af',
+            faint:   '#6b7280',
+            dim:     '#4b5563',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          maxWidth: { content: '52rem' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ── Base ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      background-color: #0b0d11;
+      color: #f3f4f6;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection { background: #7C3AED; color: #fff; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #0b0d11; }
+    ::-webkit-scrollbar-thumb { background: #262936; border-radius: 3px; }
+
+    /* ── Pills & Badges ───────────────────────────────────── */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #161922;
+      border: 1px solid #262936;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #9ca3af;
+      white-space: nowrap;
+      transition: border-color 200ms ease, color 200ms ease;
+    }
+    .pill:hover { border-color: #363c52; color: #f3f4f6; }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      border: 1px solid #262936;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #4b5563;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+    }
+
+    .stack-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #0b0d11;
+      border: 1px solid #262936;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #9ca3af;
+      transition: border-color 200ms ease, color 200ms ease;
+    }
+    .stack-badge:hover { border-color: #363c52; color: #f3f4f6; }
+
+    /* ── Bento Card ───────────────────────────────────────── */
+    .bento-card {
+      background: #161922;
+      border: 1px solid #262936;
+      border-radius: 18px;
+      padding: 22px;
+      transition: border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+    }
+    .bento-card:hover {
+      border-color: #363c52;
+      box-shadow: 0 8px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ── Project Card ─────────────────────────────────────── */
+    .project-card {
+      background: #161922;
+      border: 1px solid #262936;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+    }
+    .project-card:hover {
+      border-color: #3a3f57;
+      box-shadow: 0 16px 52px rgba(0, 0, 0, 0.45);
+      transform: translateY(-3px);
+    }
+
+    /* Project image area */
+    .project-img-wrap {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #1a1f2e 0%, #111520 100%);
+      border-bottom: 1px solid #1e2231;
+    }
+    .project-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      opacity: 0.88;
+      transition: opacity 300ms ease, transform 300ms ease;
+    }
+    .project-card:hover .project-img-wrap img {
+      opacity: 0.96;
+      transform: scale(1.02);
+    }
+
+    /* Gradient fade at bottom of image */
+    .project-img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 35px;
+      background: linear-gradient(to bottom, transparent, #161922);
+      pointer-events: none;
+    }
+
+    /* ── Expertise card num ───────────────────────────────── */
+    .exp-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #363c52;
+    }
+
+    /* ── Status dots ──────────────────────────────────────── */
+    .dot-green  { color: #22c55e; }
+    .dot-amber  { color: #f59e0b; }
+    .dot-blue   { color: #60a5fa; }
+
+    /* ── Role card ────────────────────────────────────────── */
+    .role-card {
+      background: #161922;
+      border: 1px solid #262936;
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 250ms ease, background 250ms ease;
+      cursor: default;
+    }
+    .role-card:hover {
+      border-color: #363c52;
+      background: #1c2032;
+    }
+
+    /* ── Topbar ───────────────────────────────────────────── */
+    #topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 13, 17, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid #1e2231;
+    }
+
+    /* ── Divider ──────────────────────────────────────────── */
+    .divider { border-color: #1e2231; }
+
+    /* ── Avatar ───────────────────────────────────────────── */
+    .avatar-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid #262936;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px #161922;
+      transition: border-color 250ms ease, transform 250ms ease;
+    }
+    .avatar-wrap:hover { border-color: #363c52; transform: scale(1.04); }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+    /* ── Link arrow ───────────────────────────────────────── */
+    .link-arrow {
+      color: #4b5563;
+      transition: color 200ms ease, transform 200ms ease;
+      flex-shrink: 0;
+    }
+    .link-arrow:hover {
+      color: #f3f4f6;
+      transform: translate(2px, -2px);
+    }
+
+    /* ── Social links ─────────────────────────────────────── */
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #6b7280;
+      transition: color 200ms ease;
+    }
+    .social-link:hover { color: #f3f4f6; }
+
+    /* ── Reveal on scroll ─────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-d1 { transition-delay: 0.08s; }
+    .reveal-d2 { transition-delay: 0.16s; }
+    .reveal-d3 { transition-delay: 0.24s; }
+    .reveal-d4 { transition-delay: 0.32s; }
+
+    /* ── Mobile ───────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .expertise-grid { grid-template-columns: 1fr !important; }
+      .bio-flex { flex-direction: column-reverse; gap: 1.5rem !important; }
+      .hide-mobile { display: none; }
+      .project-img-wrap { height: 180px !important; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen">
+
+  <!-- ════════════════════════════════════════════════════════
+       TOP BAR
+  ═════════════════════════════════════════════════════════ -->
+  <header id="topbar" role="banner">
+    <div class="max-w-content mx-auto px-6 h-12 flex items-center justify-between">
+      <!-- Logo / Name -->
+      <a href="#" class="text-sm font-semibold text-primary tracking-tight hover:text-muted transition-colors duration-200" aria-label="Inicio">
+        pedro.joel
+      </a>
+
+      <!-- Pills: location + status -->
+      <div class="flex items-center gap-2.5">
+        <span class="pill hide-mobile" aria-label="Ubicación y zona horaria">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          MÉRIDA, MX · UTC-6
+        </span>
+        <span class="pill" aria-label="Estado: disponible para colaborar">
+          <span class="dot-green text-[9px]" aria-hidden="true">●</span>
+          <span class="hide-mobile">OPEN FOR COLLABORATION</span>
+          <span style="display:none" class="sm:hidden">AVAILABLE</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════════════════
+       MAIN CONTENT
+  ═════════════════════════════════════════════════════════ -->
+  <main class="max-w-content mx-auto px-6" id="main-content">
+
+    <!-- ── BIO / HERO ──────────────────────────────────────── -->
+    <section id="bio" class="py-20" aria-labelledby="bio-name">
+
+      <div class="bio-flex flex items-start justify-between gap-8">
+
+        <!-- Left: Text -->
+        <div class="flex-1 min-w-0">
+
+          <!-- Role label -->
+          <p class="text-[10.5px] font-semibold text-dim uppercase tracking-widest mb-5 reveal" style="letter-spacing:0.14em">
+            TSU en Desarrollo de Software e Innovación · Fullstack &amp; Backend Engineer
+          </p>
+
+          <!-- Name -->
+          <h1 id="bio-name" class="reveal reveal-d1" style="font-size: clamp(2.4rem, 6vw, 3.25rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 1.25rem;">
+            Pedro Joel<br>
+            <span style="color:#9ca3af; font-weight: 400;">Díaz López</span>
+          </h1>
+
+          <!-- Bio -->
+          <p class="text-muted leading-relaxed mb-6 reveal reveal-d2" style="font-size: 0.9375rem; max-width: 32rem;">
+            Hola — Soy Técnico Superior Universitario en Desarrollo de Software e Innovación por el Tecnológico de Software. Desarrollador Fullstack y Backend enfocado en la construcción de
+            <span class="text-primary font-medium">servicios RESTful escalables</span> con .NET 8 (C#) y Node.js,
+            <span class="text-primary font-medium">integraciones ERP (SyteLine)</span>, arquitecturas limpias y bases de datos relacionales (SQL Server, PostgreSQL).
+          </p>
+
+          <!-- Certifications & Key Metrics Pills -->
+          <div class="flex flex-wrap gap-2 mb-8 reveal reveal-d2">
+            <span class="pill" style="border-color: rgba(124, 58, 237, 0.3); color: #c4b5fd;">Top SQL 50 en LeetCode</span>
+            <span class="pill" style="border-color: rgba(6, 182, 212, 0.3); color: #a5f3fc;">Inglés B1 - ITEP</span>
+            <span class="pill" style="border-color: rgba(59, 130, 246, 0.3); color: #93c5fd;">Cisco Networking Academy</span>
+            <span class="pill" style="border-color: rgba(34, 197, 94, 0.3); color: #86efac;">Arquitectura Hexagonal / Clean Code</span>
+          </div>
+
+          <!-- Social links -->
+          <div class="flex items-center gap-6 reveal reveal-d3 flex-wrap">
+            <a href="https://github.com/Pedrodiaxx"
+               target="_blank" rel="noopener noreferrer"
+               class="social-link"
+               id="bio-github"
+               aria-label="Perfil de GitHub">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub ↗
+            </a>
+
+            <a href="https://www.linkedin.com/in/pedro-d%C3%ADaz-l%C3%B3pez-04b644305/"
+               target="_blank" rel="noopener noreferrer"
+               class="social-link"
+               id="bio-linkedin"
+               aria-label="Perfil de LinkedIn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn ↗
+            </a>
+
+            <a href="mailto:joel.diaz.lopez7@gmail.com"
+               class="social-link"
+               id="bio-email"
+               aria-label="Enviar email">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Email ✉
+            </a>
+
+            <a href="./CV_Pedro_Joel_Diaz_Lopez.pdf"
+               download="CV_Pedro_Joel_Diaz_Lopez.pdf"
+               class="social-link"
+               id="bio-cv"
+               aria-label="Descargar CV">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              CV ↓
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right: Avatar -->
+        <div class="reveal reveal-d2 flex-shrink-0 pt-1">
+          <div class="avatar-wrap" aria-label="Foto de Pedro Joel Díaz López">
+            <img src="./assets/avatar.png?v=real"
+                 alt="Pedro Joel Díaz López"
+                 width="84" height="84"
+                 loading="eager" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════ DIVIDER ═══════════ -->
+    <hr class="divider" role="separator" />
+
+    <!-- ── PROJECTS ────────────────────────────────────────── -->
+    <section id="projects" class="py-16" aria-labelledby="projects-heading">
+
+      <!-- Section header -->
+      <div class="flex items-center gap-4 mb-10 reveal">
+        <span class="section-badge" id="projects-heading">[PROJECTS]</span>
+        <span class="text-[11px] text-dim">— Trabajo seleccionado</span>
+      </div>
+
+      <div class="space-y-5">
+
+        <!-- ── Project Card 1: GIU ──────────────────────── -->
+        <article class="project-card reveal reveal-d1"
+                 id="project-giu"
+                 aria-label="Proyecto: Gestoría Industrial Urbana">
+
+          <!-- Image -->
+          <div class="project-img-wrap" style="height: 280px; background: #0b0d11;">
+            <img src="./assets/giu-exact-screenshot.png"
+                 alt="Interfaz real del sistema GIU – Gestión Integral Urbana"
+                 style="object-fit: cover; object-position: center; width: 100%; height: 100%;"
+                 loading="lazy" />
+          </div>
+
+          <!-- Body -->
+          <div class="p-7">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex-1 min-w-0">
+
+                <!-- Category + status -->
+                <div class="flex items-center gap-2.5 mb-4 flex-wrap">
+                  <span class="section-badge" style="font-size:9.5px;">POC · GESTIÓN INTERNA</span>
+                  <span class="text-[10.5px] flex items-center gap-1.5 dot-green">
+                    <span aria-hidden="true">●</span> En Producción
+                  </span>
+                </div>
+
+                <h2 class="text-[1.125rem] font-semibold mb-2.5 leading-snug">
+                  Gestoría Industrial Urbana <span class="text-dim font-normal">(GIU)</span>
+                </h2>
+
+                <p class="text-muted text-sm leading-relaxed mb-5" style="max-width:34rem;">
+                  Sistema de gestión interna para agilizar flujos de trabajo legales, seguimiento de proyectos, presupuestos dinámicos y hojas de ruta. Desplegado en Render con base de datos en PostgreSQL.
+                </p>
+
+                <!-- Stack badges -->
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="stack-badge">.NET 8</span>
+                  <span class="stack-badge">ASP.NET Core</span>
+                  <span class="stack-badge">EF Core 8</span>
+                  <span class="stack-badge">React 18</span>
+                  <span class="stack-badge">PostgreSQL</span>
+                  <span class="stack-badge">Docker</span>
+                  <span class="stack-badge">Render</span>
+                </div>
+
+                <!-- Project actions -->
+                <div class="project-actions flex items-center gap-3 pt-4 border-t border-line mt-5">
+                  <a href="https://github.com/Pedrodiaxx/gestoria-poc_1"
+                     target="_blank" rel="noopener noreferrer"
+                     class="pill text-xs hover:text-primary transition-colors">
+                    Ver en GitHub ↗
+                  </a>
+                  <a href="https://gestoria-poc-1-283p.vercel.app/#home"
+                     target="_blank" rel="noopener noreferrer"
+                     class="pill text-xs hover:text-primary transition-colors"
+                     style="border-color: rgba(34, 197, 94, 0.3); color: #22c55e;">
+                    Demo en Vivo ↗
+                  </a>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Project Card 2: Cuatro Cuarti ─────────────── -->
+        <article class="project-card reveal reveal-d2"
+                 id="project-cuatro-cuarti"
+                 aria-label="Proyecto: Cuatro Cuarti (cuatro-cuarti)">
+
+          <!-- Code / Repository Header Block (No fake screenshot) -->
+          <div class="project-img-wrap flex flex-col justify-center p-6 bg-[#0e1117]" style="min-height: 180px; border-bottom: 1px solid #1e2231;">
+            <div class="flex items-center justify-between mb-3 text-xs font-mono">
+              <span class="flex items-center gap-2 text-muted">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                Pedrodiaxx / cuatro-cuarti
+              </span>
+              <span class="text-[10.5px] text-faint border border-[#262936] px-2 py-0.5 rounded">public repo</span>
+            </div>
+            <div class="font-mono text-xs text-muted space-y-1.5 bg-[#161922] p-4 rounded-xl border border-[#262936]">
+              <div class="flex items-center gap-2"><span class="text-primary font-medium">📂 src/</span> <span class="text-dim">— lógica de administración de procesos y recursos</span></div>
+              <div class="flex items-center gap-2"><span class="text-primary font-medium">📂 config/</span> <span class="text-dim">— configuración y persistencia relacional</span></div>
+              <div class="flex items-center gap-2"><span class="text-primary font-medium">📄 index.php</span> <span class="text-dim">— enrutador principal del sistema web</span></div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div class="p-7">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex-1 min-w-0">
+
+                <!-- Category + status -->
+                <div class="flex items-center gap-2.5 mb-4 flex-wrap">
+                  <span class="section-badge" style="font-size:9.5px;">SISTEMA WEB / APP</span>
+                  <span class="text-[10.5px] flex items-center gap-1.5 dot-green">
+                    <span aria-hidden="true">●</span> Repositorio Público
+                  </span>
+                </div>
+
+                <h2 class="text-[1.125rem] font-semibold mb-2.5 leading-snug">
+                  Cuatro Cuarti <span class="text-muted font-normal">(cuatro-cuarti)</span>
+                </h2>
+
+                <p class="text-muted text-sm leading-relaxed mb-5" style="max-width:34rem;">
+                  Proyecto de desarrollo web para gestión y administración de procesos/recursos construido en PHP y arquitecturas relacionales.
+                </p>
+
+                <!-- Stack badges -->
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="stack-badge">PHP</span>
+                  <span class="stack-badge">SQL</span>
+                  <span class="stack-badge">JavaScript</span>
+                  <span class="stack-badge">HTML5/CSS3</span>
+                </div>
+
+                <!-- Project actions (Single button) -->
+                <div class="project-actions flex items-center gap-3 pt-4 border-t border-line mt-5">
+                  <a href="https://github.com/Pedrodiaxx/cuatro-cuarti"
+                     target="_blank" rel="noopener noreferrer"
+                     class="pill text-xs hover:text-primary transition-colors">
+                    Ver en GitHub ↗
+                  </a>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ═══════════ DIVIDER ═══════════ -->
+    <hr class="divider" role="separator" />
+
+    <!-- ── EXPERTISE ────────────────────────────────────────── -->
+    <section id="expertise" class="py-16" aria-labelledby="expertise-heading">
+
+      <!-- Section header -->
+      <div class="flex items-center gap-4 mb-10 reveal">
+        <span class="section-badge" id="expertise-heading">[EXPERTISE]</span>
+      </div>
+
+      <!-- 2-col bento grid -->
+      <div class="expertise-grid grid grid-cols-2 gap-4">
+
+        <!-- Card 001: Backend Architecture -->
+        <div class="bento-card reveal reveal-d1" id="expertise-backend">
+          <div class="flex items-start justify-between mb-5">
+            <span class="exp-num">001</span>
+            <span class="text-[10.5px] flex items-center gap-1.5 dot-green font-medium">
+              <span aria-hidden="true">●</span> Open for Collaboration
+            </span>
+          </div>
+
+          <!-- Minimal icon -->
+          <div class="mb-5" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#363c52" stroke-width="1.5">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+              <path d="M7 8l-2 2 2 2M17 8l2 2-2 2M13 7l-2 4"/>
+            </svg>
+          </div>
+
+          <h3 class="text-[0.9375rem] font-semibold mb-2.5 leading-snug">
+            Software &amp; Backend<br>Architecture
+          </h3>
+          <p class="text-muted text-[13px] leading-relaxed mb-5">
+            Diseño de APIs RESTful con ASP.NET Core 8, Repository Pattern, Unit of Work y DTOs. Autenticación JWT + RBAC, principios SOLID y arquitectura limpia.
+          </p>
+
+          <div class="flex flex-wrap gap-1.5">
+            <span class="stack-badge">C# .NET 8</span>
+            <span class="stack-badge">ASP.NET Core</span>
+            <span class="stack-badge">SOLID</span>
+            <span class="stack-badge">JWT</span>
+          </div>
+        </div>
+
+        <!-- Card 002: Databases & DevOps -->
+        <div class="bento-card reveal reveal-d2" id="expertise-devops">
+          <div class="flex items-start justify-between mb-5">
+            <span class="exp-num">002</span>
+            <span class="text-[10.5px] flex items-center gap-1.5 dot-green font-medium">
+              <span aria-hidden="true">●</span> Currently Active
+            </span>
+          </div>
+
+          <!-- Icon -->
+          <div class="mb-5" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#363c52" stroke-width="1.5">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M3 5v4c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/>
+              <path d="M3 9v4c0 1.66 4.03 3 9 3s9-1.34 9-3V9"/>
+              <path d="M3 13v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/>
+            </svg>
+          </div>
+
+          <h3 class="text-[0.9375rem] font-semibold mb-2.5 leading-snug">
+            Databases &amp;<br>DevOps
+          </h3>
+          <p class="text-muted text-[13px] leading-relaxed mb-5">
+            Modelado relacional con PostgreSQL 15+ y SQL Server. Control de concurrencia con SELECT FOR UPDATE. Docker multi-stage, GitHub Actions y despliegue en Render.
+          </p>
+
+          <div class="flex flex-wrap gap-1.5">
+            <span class="stack-badge">PostgreSQL</span>
+            <span class="stack-badge">SQL Server</span>
+            <span class="stack-badge">Docker</span>
+            <span class="stack-badge">Git/GitHub</span>
+          </div>
+        </div>
+
+        <!-- Card 003: Frontend -->
+        <div class="bento-card reveal reveal-d3" id="expertise-frontend">
+          <div class="flex items-start justify-between mb-5">
+            <span class="exp-num">003</span>
+            <span class="text-[10.5px] flex items-center gap-1.5 dot-amber font-medium">
+              <span aria-hidden="true">●</span> In Development
+            </span>
+          </div>
+
+          <div class="mb-5" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#363c52" stroke-width="1.5">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+
+          <h3 class="text-[0.9375rem] font-semibold mb-2.5 leading-snug">
+            Frontend &amp;<br>UI Development
+          </h3>
+          <p class="text-muted text-[13px] leading-relaxed mb-5">
+            Interfaces modernas con React 18/19, componentes reutilizables y sistemas CSS personalizados. Responsive design Mobile-First con Tailwind y Vanilla CSS.
+          </p>
+
+          <div class="flex flex-wrap gap-1.5">
+            <span class="stack-badge">React</span>
+            <span class="stack-badge">JavaScript</span>
+            <span class="stack-badge">Tailwind</span>
+            <span class="stack-badge">HTML5/CSS3</span>
+          </div>
+        </div>
+
+        <!-- Card 004: Methodology -->
+        <div class="bento-card reveal reveal-d4" id="expertise-methodology">
+          <div class="flex items-start justify-between mb-5">
+            <span class="exp-num">004</span>
+            <span class="text-[10.5px] flex items-center gap-1.5 dot-blue font-medium">
+              <span aria-hidden="true">●</span> Applied Daily
+            </span>
+          </div>
+
+          <div class="mb-5" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#363c52" stroke-width="1.5">
+              <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+
+          <h3 class="text-[0.9375rem] font-semibold mb-2.5 leading-snug">
+            Agile &amp;<br>Clean Practices
+          </h3>
+          <p class="text-muted text-[13px] leading-relaxed mb-5">
+            Desarrollo bajo metodología Scrum (5 sprints). Aplicación de principios DRY, KISS, Clean Architecture y Code Review. Documentación técnica y control de versiones.
+          </p>
+
+          <div class="flex flex-wrap gap-1.5">
+            <span class="stack-badge">Scrum</span>
+            <span class="stack-badge">Clean Architecture</span>
+            <span class="stack-badge">SOLID</span>
+            <span class="stack-badge">Git Flow</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- ═══════════ DIVIDER ═══════════ -->
+    <hr class="divider" role="separator" />
+
+    <!-- ── CONTACT CTA ─────────────────────────────────────── -->
+    <section id="contact" class="py-16 text-center" aria-labelledby="contact-heading">
+      <div class="reveal">
+        <p class="text-[10.5px] font-semibold text-dim uppercase tracking-widest mb-4" style="letter-spacing:0.14em">
+          Disponible para proyectos
+        </p>
+        <h2 id="contact-heading" style="font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem;">
+          ¿Tienes un proyecto<br>
+          <span style="color:#9ca3af; font-weight: 400;">en mente?</span>
+        </h2>
+        <p class="text-muted text-sm mb-8 mx-auto" style="max-width:26rem; line-height:1.7">
+          Estoy disponible para colaborar en proyectos freelance, posiciones en equipos o consultoría técnica.
+        </p>
+
+        <div class="flex items-center justify-center gap-3 flex-wrap">
+          <a href="mailto:joel.diaz.lopez7@gmail.com?subject=Colaboración desde Portafolio"
+             id="contact-email-btn"
+             class="bento-card text-sm font-medium hover:border-[#363c52] transition-all duration-250 px-6 py-2.5 rounded-full"
+             style="border-radius: 999px; padding: 10px 22px; font-size: 13px;">
+            Enviar email ↗
+          </a>
+          <a href="https://www.linkedin.com/in/pedro-d%C3%ADaz-l%C3%B3pez-04b644305/"
+             target="_blank" rel="noopener noreferrer"
+             id="contact-linkedin-btn"
+             class="text-sm text-dim hover:text-primary transition-colors duration-200 flex items-center gap-2">
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ──────────────────────────────────────────── -->
+    <footer id="footer" class="py-8 border-t divider" role="contentinfo">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <p class="text-[11px] text-dim">
+          © <span id="footer-year"></span> Pedro Joel Díaz López
+          <span class="text-[#262936] mx-2">·</span>
+          Mérida, México
+        </p>
+        <nav class="flex gap-5" aria-label="Links del footer">
+          <a href="https://github.com/Pedrodiaxx"
+             target="_blank" rel="noopener noreferrer"
+             class="text-[11px] text-dim hover:text-primary transition-colors">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/pedro-d%C3%ADaz-l%C3%B3pez-04b644305/"
+             target="_blank" rel="noopener noreferrer"
+             class="text-[11px] text-dim hover:text-primary transition-colors">LinkedIn ↗</a>
+          <a href="mailto:joel.diaz.lopez7@gmail.com"
+             class="text-[11px] text-dim hover:text-primary transition-colors">Email ✉</a>
+        </nav>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ════════════════════════════════════════════════════════
+       SCRIPTS
+  ═════════════════════════════════════════════════════════ -->
+  <script>
+    // ── Footer year ─────────────────────────────────────
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ── Reveal on scroll (IntersectionObserver) ──────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealEls.forEach(el => io.observe(el));
+
+    // ── Staggered card animation on expertise grid ───────
+    const expertiseCards = document.querySelectorAll('.expertise-grid .bento-card');
+    const expObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter(e => e.isIntersecting);
+        if (visible.length > 0) {
+          expertiseCards.forEach((card, i) => {
+            setTimeout(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            }, i * 80);
+          });
+          expObserver.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    expertiseCards.forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(14px)';
+      card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    });
+
+    if (expertiseCards.length) expObserver.observe(expertiseCards[0]);
+  </script>
+
+</body>
+</html>
